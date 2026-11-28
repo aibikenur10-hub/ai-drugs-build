@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Analyses, Three Verdicts</title>
+<style>
+  :root{
+    color-scheme: light;
+    --surface-1:#ffffff; --surface-2:#f7f7f5; --line:#e3e2de;
+    --text-primary:#191919; --text-secondary:#666666;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --bench:#8a8a8a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --surface-1:#191919; --surface-2:#232323; --line:#3a3a3a;
+      --text-primary:#efefef; --text-secondary:#9c9c9c;
+      --s1:#338ced; --s2:#e76624; --s3:#00a888;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface-1);color:var(--text-primary);
+    font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 90px}
+  h1{font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em}
+  .sub{color:var(--text-secondary);margin:0;font-size:15px}
+  .lead{font-size:19px;line-height:1.55;margin:30px 0 0}
+  h2{font-size:21px;margin:52px 0 12px;letter-spacing:-.015em}
+  h3{font-size:16px;margin:28px 0 6px}
+  p{margin:15px 0}
+  .panel{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:24px;margin:28px 0}
+  fieldset{border:0;padding:0;margin:0}
+  legend{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-secondary);margin-bottom:9px;padding:0}
+  .opts{display:flex;gap:7px;flex-wrap:wrap}
+  .opt{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface-1);
+       border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px;user-select:none}
+  .opt input{margin:0;accent-color:var(--s1)}
+  .opt:has(input:checked){border-color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1)}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:22px 0 6px}
+  .key{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .verdict{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);font-weight:600}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pull{border-left:3px solid var(--s2);padding:3px 0 3px 16px;margin:24px 0;font-size:16px}
+  .note{font-size:14px;color:var(--text-secondary)}
+  details{margin-top:22px}
+  summary{cursor:pointer;font-size:14px;color:var(--text-secondary)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--text-secondary)}
+  a{color:var(--s1)}
+  ol li{margin:7px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Three analyses, three verdicts</h1>
+  <p class="sub">Do AI-discovered drugs do better in clinical trials? · Aibike Nurakhan · TKS Focus Build</p>
+
+  <p class="lead">Between 2024 and 2026, three teams asked whether AI-discovered drugs clear Phase&nbsp;II more often than conventional ones. Two concluded no. One concluded they are 55% better. The three were looking at substantially the same field — and the disagreement turns out to sit in a single methodological choice that none of the headlines mention.</p>
+
+  <h2>What each one found</h2>
+
+  <table>
+    <thead><tr><th>Analysis</th><th>Phase II result</th><th>Compared against</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Jayatunga et&nbsp;al.</b><br><span class="note">Drug Discovery Today, 2024<br>peer-reviewed</span></td>
+        <td class="num">4 / 10<br>= 40%</td>
+        <td>An industry norm of 30–40%</td>
+        <td>In line with industry</td>
+      </tr>
+      <tr>
+        <td><b>IQVIA Institute</b><br><span class="note">Global R&amp;D Trends, May 2026</span></td>
+        <td>Not published<br><span class="note">Phase I: 75%</span></td>
+        <td><b>Non-AI programs at companies of the same segment and size</b></td>
+        <td>On par with non-AI peers</td>
+      </tr>
+      <tr>
+        <td><b>Oliver Wyman</b><br><span class="note">October 2026</span></td>
+        <td class="num">45%<br><span class="note">or 55%</span></td>
+        <td>BIO's 2011–2020 industry figure of 29%</td>
+        <td>55% above industry</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pull">
+    Two of the three compared AI drugs against a contemporary or stated industry norm and found no Phase&nbsp;II advantage. The one that found a large advantage is the one that compared against a decade-old, industry-wide average — and IQVIA, the only team to build a matched comparison group of similar companies in the same period, found no advantage at all.
+  </div>
+
+  <h2>Watch the verdict move</h2>
+
+  <p>The Phase&nbsp;II rates reported across these analyses sit between 40% and 55%. Whether that counts as "ordinary" or "a breakthrough" depends entirely on what you put next to it. Move the benchmark and watch the reading change, with every data point staying exactly where it is.</p>
+
+  <div class="panel">
+    <fieldset>
+      <legend>Benchmark for Phase II</legend>
+      <div class="opts" id="benchOpts"></div>
+    </fieldset>
+
+    <div class="legend">
+      <span class="key"><span class="dot" style="background:var(--s1)"></span>Jayatunga 2024</span>
+      <span class="key"><span class="dot" style="background:var(--s2)"></span>Oliver Wyman 2026</span>
+      <span class="key"><svg width="14" height="12" aria-hidden="true"><line x1="7" y1="0" x2="7" y2="12" stroke="var(--bench)" stroke-width="2" stroke-dasharray="3 3"/></svg>Benchmark</span>
+    </div>
+
+    <svg id="chart" viewBox="0 0 800 250" role="img" aria-labelledby="ct"><title id="ct">Phase II success rates against a selectable industry benchmark</title></svg>
+
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <h2>The thing the headlines leave out</h2>
+
+  <p>There are two ways to ask whether AI-discovered drugs do better.</p>
+
+  <p><b>Against history.</b> Take a published industry-wide success rate — BIO's 2011–2020 study, say — and compare. This is what Oliver Wyman did, and it is where the 55% advantage comes from. The trouble is that the comparison group is every company, every disease area and every modality across a decade, while AI-discovered drugs cluster in small biotechs working on a narrow set of targets. Oncology alone made up about half of the molecules in the 2024 analysis.</p>
+
+  <p><b>Against a matched group.</b> Take non-AI programs at companies of similar size and type, in the same period, and compare those. This is what IQVIA did. Their Phase&nbsp;I result still showed a real advantage — 75% for AI-enabled programs. Their Phase&nbsp;II result showed none: on par with non-AI peers.</p>
+
+  <p>The second comparison is the harder one to make and the harder one to beat. It is also the only one of the three that controls for the possibility that AI-native biotechs simply differ from the industry average in ways that have nothing to do with AI.</p>
+
+  <h2>And the sample is still very small</h2>
+
+  <p>A peer-reviewed count presented at ASCO in 2026 identified 117 AI-enabled assets across 63 companies that had entered human trials. Of those, 60 had completed Phase&nbsp;I — and only <b>8</b> had completed Phase&nbsp;II.</p>
+
+  <p>Eight. That is the evidence base on which a 55% advantage was announced. Only one of the three analyses, Jayatunga's, publishes counts you can check at all; the other two report percentages without numerators or denominators, so the uncertainty around their figures cannot be calculated by a reader.</p>
+
+  <p>Where the counts do exist, the uncertainty is enormous:</p>
+
+  <table>
+    <thead><tr><th>Jayatunga et al. 2024</th><th class="num">Count</th><th class="num">Rate</th><th class="num">95% confidence interval</th></tr></thead>
+    <tbody>
+      <tr><td>Phase I</td><td class="num">21 / 24</td><td class="num">87.5%</td><td class="num">67.6% – 97.3%</td></tr>
+      <tr><td>Phase II</td><td class="num">4 / 10</td><td class="num">40.0%</td><td class="num">12.2% – 73.8%</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">Exact Clopper–Pearson binomial intervals. The Phase II interval is 62 percentage points wide: it contains "far worse than industry" and "far better" simultaneously.</p>
+
+  <h2>What I conclude</h2>
+
+  <p>Two years and several times the sample after the first analysis, the field still cannot say whether AI-designed molecules clear Phase&nbsp;II more often than conventional ones. What has changed is not the strength of the evidence but the confidence of the language describing it.</p>
+
+  <p>This is a sharper version of what I argued in my Learn Article, and in one respect a correction of it. I wrote there that Phase&nbsp;II performance is "the same as industry." On this evidence I do not think that claim is supported either. What the data supports is that nobody knows yet, and that the one team which built a properly matched comparison found nothing.</p>
+
+  <p>The Phase&nbsp;I picture is different and more robust: three independent analyses put it between 74% and 87%, and IQVIA's matched comparison still shows an advantage there. That is consistent with the argument my article made — that these models have genuinely learned chemistry. Phase&nbsp;II asks a biological question, and the evidence that AI has made any difference to it does not yet exist.</p>
+
+  <details>
+    <summary>Method, and what I could not do</summary>
+    <p class="note"><b>What I did.</b> Recomputed exact binomial confidence intervals on the only published counts (Jayatunga et al.), then set the three analyses side by side to find where their conclusions diverge and why. The interval maths is reimplemented in JavaScript on this page so the chart recalculates live rather than displaying stored numbers.</p>
+    <p class="note"><b>What I could not do.</b> I could not obtain the full text of the 2024 paper and worked from the abstract, the authors' own summaries and secondary descriptions, so some methodology details are my reconstruction. I did not build a dataset from ClinicalTrials.gov records; a stronger version of this project would classify each program by hand against the original paper's rules. The Oliver Wyman and IQVIA figures cannot be independently checked because neither publishes counts — a limitation of those analyses rather than of this one, but a limitation on what I can say about them. I have written to the authors of the 2024 paper asking which Phase II benchmark they consider correct and why.</p>
+    <p class="note"><b>On AI use.</b> I used Claude to locate sources, to write the Python and JavaScript, and to help structure the write-up. The research question, the decision to compare the three analyses, and the judgement about what their disagreement means are mine.</p>
+  </details>
+
+  <footer>
+    Sources: Jayatunga, M.K.P., Ayers, M., Bruens, L., Jayanth, D., Meier, C., "How successful are AI-discovered drugs in clinical trials? A first analysis and emerging lessons," <em>Drug Discovery Today</em> 29(6), 2024 · IQVIA Institute, <em>Global R&amp;D Trends 2026</em>, May 2026 · Oliver Wyman, "Biopharma's AI investment brings results and new challenges," October 2026 · ASCO 2026 asset-level analysis, as reported by The Pharma Letter, August 2026 · BIO, <em>Clinical Development Success Rates 2011–2020</em>, 2021.
+  </footer>
+</div>
+
+<script>
+const BENCH = {
+  bio:{label:"29% — BIO 2011–2020, industry-wide", lo:29, hi:29,
+       note:"A decade-wide average across every company and disease area."},
+  jay:{label:"30–40% — the 2024 paper's norm", lo:30, hi:40,
+       note:"The figure Jayatunga et al. judged their own result against."},
+  matched:{label:"Matched non-AI peers (IQVIA)", lo:45, hi:55,
+       note:"IQVIA found AI Phase II rates on par with non-AI programs at similar companies, so the comparator sits level with the AI rates themselves."}
+};
+const ROWS = [
+  {study:"Jayatunga 2024", phase:"Phase II", k:4, n:10, s:1, counts:true},
+  {study:"Oliver Wyman 2026", phase:"Phase II (progression)", rate:45, s:2, counts:false},
+  {study:"Oliver Wyman 2026", phase:"Phase II (completion)", rate:55, s:2, counts:false}
+];
+
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);let s=1.000000000190015;for(let j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x);}
+function bcf(a,b,x){const M=200,E=3e-12,F=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<F)d=F;d=1/d;let h=d;for(let m=1;m<=M;m++){let m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<E)break;}return h;}
+function binc(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b;}
+function binv(p,a,b){let lo=0,hi=1;for(let i=0;i<200;i++){const m=(lo+hi)/2;binc(a,b,m)<p?lo=m:hi=m;}return (lo+hi)/2;}
+function ci(k,n){return [(k===0?0:binv(.025,k,n-k+1))*100,(k===n?1:binv(.975,k+1,n-k))*100];}
+
+const X0=250,X1=760,Y0=48,ROW=50;
+const sx=v=>X0+(v/100)*(X1-X0);
+let bench="bio";
+
+function mk(t,a,x){const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+
+function render(){
+  const b=BENCH[bench], svg=document.getElementById("chart");
+  svg.innerHTML='<title id="ct">Phase II success rates against a selectable industry benchmark</title>';
+  const H=Y0+ROWS.length*ROW+40;
+  svg.setAttribute("viewBox",`0 0 800 ${H}`);
+  const ay=Y0+ROWS.length*ROW-16;
+
+  if(b.lo!==b.hi) svg.appendChild(mk("rect",{x:sx(b.lo),y:Y0-24,width:sx(b.hi)-sx(b.lo),height:ROWS.length*ROW,fill:"var(--bench)","fill-opacity":".10"}));
+  [...new Set([b.lo,b.hi])].forEach(v=>svg.appendChild(mk("line",{x1:sx(v),y1:Y0-24,x2:sx(v),y2:ay,stroke:"var(--bench)","stroke-width":2,"stroke-dasharray":"3 3"})));
+  svg.appendChild(mk("text",{x:sx((b.lo+b.hi)/2),y:Y0-32,"text-anchor":"middle",fill:"var(--text-secondary)","font-size":12},"benchmark"));
+
+  svg.appendChild(mk("line",{x1:X0,y1:ay,x2:X1,y2:ay,stroke:"var(--line)"}));
+  [0,25,50,75,100].forEach(t=>{
+    svg.appendChild(mk("line",{x1:sx(t),y1:ay,x2:sx(t),y2:ay+5,stroke:"var(--line)"}));
+    svg.appendChild(mk("text",{x:sx(t),y:ay+21,"text-anchor":"middle",fill:"var(--text-secondary)","font-size":12},t+"%"));
+  });
+
+  ROWS.forEach((r,i)=>{
+    const y=Y0+i*ROW, col=r.s===1?"var(--s1)":"var(--s2)";
+    const p=r.counts?100*r.k/r.n:r.rate;
+    svg.appendChild(mk("text",{x:0,y:y+4,fill:"var(--text-primary)","font-size":13,"font-weight":600},r.study));
+    svg.appendChild(mk("text",{x:0,y:y+21,fill:"var(--text-secondary)","font-size":12},
+      r.counts?`${r.phase} · ${r.k}/${r.n}`:`${r.phase} · counts not published`));
+    if(r.counts){
+      const [lo,hi]=ci(r.k,r.n);
+      svg.appendChild(mk("line",{x1:sx(lo),y1:y,x2:sx(hi),y2:y,stroke:col,"stroke-width":2,"stroke-linecap":"round","stroke-opacity":".45"}));
+      [lo,hi].forEach(v=>svg.appendChild(mk("line",{x1:sx(v),y1:y-6,x2:sx(v),y2:y+6,stroke:col,"stroke-width":2,"stroke-linecap":"round","stroke-opacity":".45"})));
+      svg.appendChild(mk("text",{x:sx(hi)+11,y:y+5,fill:"var(--text-primary)","font-size":13,"font-variant-numeric":"tabular-nums"},p.toFixed(0)+"%"));
+    } else {
+      svg.appendChild(mk("text",{x:sx(p)+13,y:y+5,fill:"var(--text-primary)","font-size":13,"font-variant-numeric":"tabular-nums"},p+"%"));
+    }
+    svg.appendChild(mk("circle",{cx:sx(p),cy:y,r:7,fill:"var(--surface-2)"}));
+    svg.appendChild(mk("circle",{cx:sx(p),cy:y,r:5.5,fill:col}));
+  });
+
+  const above=v=>v>b.hi+4;
+  const read=v=>above(v)?'<b style="color:var(--s2)">above the benchmark</b>':'<b style="color:var(--s1)">in line with it</b>';
+  document.getElementById("verdict").innerHTML =
+    `<b>${b.label}.</b> ${b.note}<br><br>`
+    + `Against this comparator, 40% reads as ${read(40)}, 45% reads as ${read(45)} and 55% reads as ${read(55)}. `
+    + `The one interval that can be calculated — 12% to 74% on four successes out of ten — contains every benchmark on this list.`;
+}
+
+const host=document.getElementById("benchOpts");
+Object.keys(BENCH).forEach(k=>{
+  const l=document.createElement("label"); l.className="opt";
+  const i=document.createElement("input");
+  i.type="radio"; i.name="b"; i.checked=(bench===k);
+  i.addEventListener("change",()=>{bench=k;render();});
+  l.appendChild(i); l.appendChild(document.createTextNode(BENCH[k].label)); host.appendChild(l);
+});
+render();
+</script>
+</body>
+</html>
